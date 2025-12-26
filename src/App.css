@@ -1,0 +1,55 @@
+/* Story enter/exit animations */
+.story-enter-next {
+  transform: translateX(20px);
+  opacity: 0;
+  transition: transform 480ms cubic-bezier(.22,.9,.3,1), opacity 480ms ease;
+}
+.story-enter-prev {
+  transform: translateX(-20px);
+  opacity: 0;
+  transition: transform 480ms cubic-bezier(.22,.9,.3,1), opacity 480ms ease;
+}
+
+/* Mounted (final) state: centered and fully visible */
+.story-enter-next.mounted,
+.story-enter-prev.mounted {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+/* Exit animations: start visible, then move out and fade */
+.story-exit-next {
+  transform: translateX(0);
+  opacity: 1;
+  transition: transform 420ms cubic-bezier(.22,.9,.3,1), opacity 420ms ease;
+}
+.story-exit-next.mounted {
+  transform: translateX(-40px);
+  opacity: 0;
+}
+
+.story-exit-prev {
+  transform: translateX(0);
+  opacity: 1;
+  transition: transform 420ms cubic-bezier(.22,.9,.3,1), opacity 420ms ease;
+}
+.story-exit-prev.mounted {
+  transform: translateX(40px);
+  opacity: 0;
+}
+
+/* Ensure panes cover full area and are rendered above the background */
+.story-enter-next,
+.story-enter-prev,
+.story-exit-next,
+.story-exit-prev {
+  position: absolute;
+  inset: 0;
+  will-change: transform, opacity;
+}
+
+/* z-index helpers */
+.z-20 { z-index: 20; }
+.z-30 { z-index: 30; }
+
+/* Make sure the container doesn't flash black: keep the exiting pane visible until it fades */
